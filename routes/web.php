@@ -81,3 +81,25 @@ Route::get('/nivel1/coches/{id}', function (int $id) {
 
     return response()->json($coche);
 });
+
+Route::get('/nivel2/coches', function () {
+    $coches = DB::table('coches')->get();
+
+    return response()->json($coches);
+});
+
+Route::get('/nivel2/coches/filtro/{valor}', function (string $valor) {
+    $coches = DB::table('coches')
+        ->where('marca', $valor)
+        ->get();
+
+    return response()->json($coches);
+});
+
+Route::get('/nivel2/coches/{id}', function (int $id) {
+    $coche = DB::table('coches')
+        ->where('id', $id)
+        ->first();
+
+    return response()->json($coche);
+});
