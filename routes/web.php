@@ -117,6 +117,48 @@ Route::get('/nivel2/coches/buscar/{texto}', function (string $texto) {
     return response()->json($coches);
 });
 
+Route::get('/nivel2/coches/insertar', function () {
+    $filas = DB::table('coches')->insert([
+        'marca' => 'Kia',
+        'modelo' => 'Ceed GT',
+        'anio' => 2022,
+        'precio' => 23850.00,
+        'kilometros' => 33200,
+        'created_at' => now(),
+        'updated_at' => now(),
+    ]);
+
+    return response()->json([
+        'mensaje' => $filas ? 'Coche insertado correctamente' : 'No se pudo insertar el coche',
+        'filas_afectadas' => $filas ? 1 : 0,
+    ]);
+});
+
+Route::get('/nivel2/coches/actualizar/{id}/{valor}', function (int $id, float $valor) {
+    $filas = DB::table('coches')
+        ->where('id', $id)
+        ->update([
+            'precio' => $valor,
+            'updated_at' => now(),
+        ]);
+
+    return response()->json([
+        'mensaje' => $filas === 1 ? 'Coche actualizado correctamente' : 'Coche no encontrado',
+        'filas_afectadas' => $filas,
+    ]);
+});
+
+Route::get('/nivel2/coches/eliminar/{id}', function (int $id) {
+    $filas = DB::table('coches')
+        ->where('id', $id)
+        ->delete();
+
+    return response()->json([
+        'mensaje' => $filas === 1 ? 'Coche eliminado correctamente' : 'Coche no encontrado',
+        'filas_afectadas' => $filas,
+    ]);
+});
+
 Route::get('/nivel2/coches/{id}', function (int $id) {
     $coche = DB::table('coches')
         ->where('id', $id)
