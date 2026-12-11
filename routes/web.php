@@ -96,6 +96,27 @@ Route::get('/nivel2/coches/filtro/{valor}', function (string $valor) {
     return response()->json($coches);
 });
 
+Route::get('/nivel2/stats', function () {
+    $stats = DB::table('coches')
+        ->selectRaw('COUNT(*) AS count, AVG(precio) AS avg, MAX(precio) AS max, MIN(precio) AS min')
+        ->first();
+
+    return response()->json([
+        'count' => (int) $stats->count,
+        'avg' => (float) $stats->avg,
+        'max' => (float) $stats->max,
+        'min' => (float) $stats->min,
+    ]);
+});
+
+Route::get('/nivel2/coches/buscar/{texto}', function (string $texto) {
+    $coches = DB::table('coches')
+        ->where('modelo', 'LIKE', '%'.$texto.'%')
+        ->get();
+
+    return response()->json($coches);
+});
+
 Route::get('/nivel2/coches/{id}', function (int $id) {
     $coche = DB::table('coches')
         ->where('id', $id)
