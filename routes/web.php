@@ -1,5 +1,6 @@
 <?php
 
+use App\Models\Coche;
 use Illuminate\Support\Facades\DB;
 use Illuminate\Support\Facades\Route;
 
@@ -163,6 +164,74 @@ Route::get('/nivel2/coches/{id}', function (int $id) {
     $coche = DB::table('coches')
         ->where('id', $id)
         ->first();
+
+    return response()->json($coche);
+});
+
+Route::get('/nivel3/coches', function () {
+    return response()->json(Coche::all());
+});
+
+Route::get('/nivel3/coches/filtro/{valor}', function (string $valor) {
+    $coches = Coche::where('marca', $valor)->get();
+
+    return response()->json($coches);
+});
+
+Route::get('/nivel3/coches/insertar', function () {
+    $coche = Coche::create([
+        'marca' => 'Mazda',
+        'modelo' => 'MX-5 Miata',
+        'anio' => 2023,
+        'precio' => 28500.00,
+        'kilometros' => 14500,
+    ]);
+
+    return response()->json([
+        'mensaje' => 'Coche insertado correctamente',
+        'coche' => $coche,
+    ]);
+});
+
+Route::get('/nivel3/coches/actualizar/{id}', function (int $id) {
+    $coche = Coche::find($id);
+
+    if (! $coche) {
+        return response()->json(['mensaje' => 'Coche no encontrado'], 404);
+    }
+
+    $coche->precio = 29900.00;
+    $coche->save();
+
+    return response()->json([
+        'mensaje' => 'Coche actualizado correctamente',
+        'coche' => $coche,
+    ]);
+});
+
+Route::get('/nivel3/coches/eliminar/{id}', function (int $id) {
+    $coche = Coche::find($id);
+
+    if (! $coche) {
+        return response()->json(['mensaje' => 'Coche no encontrado'], 404);
+    }
+
+    $coche->delete();
+
+    return response()->json([
+        'mensaje' => 'Coche eliminado correctamente',
+        'id' => $id,
+    ]);
+});
+
+Route::get('/nivel3/coches/existe/{id}', function (int $id) {
+    $coche = Coche::findOrFail($id);
+
+    return response()->json($coche);
+});
+
+Route::get('/nivel3/coches/{id}', function (int $id) {
+    $coche = Coche::find($id);
 
     return response()->json($coche);
 });
